@@ -29,7 +29,7 @@ class Board:
     def print_vertices_edges(self):
         vertices_edges = ""
         for i, vertex in enumerate(self.vertices):
-            vertices_edges += f"{vertex.id}: {vertex.neighbors} "
+            vertices_edges += f"{vertex.id}: Neighbor number: {len(vertex.neighbors)}, {vertex.neighbors} "
             #if i % 5 == 0:
             #    vertices_edges += "\n"
             vertices_edges += "\n"
