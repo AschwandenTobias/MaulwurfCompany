@@ -60,12 +60,30 @@ class Game:
         """
         TODO: Implement: Parser a input move into internal move representation.
         """
-        pass
+        if len(move) < 3 or len(move) > 5:
+            print("Move was too short or too long")
+            return None
+        move_from, move_to = move.split()
+        return (int(move_from), int(move_to))
+    
     def is_move_valid(self, move):
         """
-        TODO: Implement. Checks if a move is legal
+        TODO: Implement actual move legality check.
+        - First check, if own mole is on move_from
+        - Then iterate in board in moveDirection until moveLenght, checking, if each vertex is free.
+        Checks if a move is legal
         """
-        return False
+        #print(f"In is move valid. Move: {move}")
+        if move is None:
+            return("Move not valid")
+        move_from, move_to = move
+        if move_from < 0 or move_to < 0:
+            print("move was negative")
+            return False
+        if move_from > 60 or move_to > 60:
+            print(f"Move was too big")
+            return False
+        return True
 
 class Board:
     def __init__(self, level):
