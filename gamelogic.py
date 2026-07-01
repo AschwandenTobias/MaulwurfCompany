@@ -9,11 +9,14 @@ OPPOSITE = {0: 3,
             5: 2}
 
 class Game:
-    def __init__(self, board, players):
+    def __init__(self, board, number_of_players, players):
         self.board = board
+        self.number_of_players = number_of_players
         self.players = players
-        # This is the ID of the current player
+        # This is the ID of the player whose turn it is.
         self.current_player = 0
+    def input_move(self):
+        pass
 
 class Board:
     def __init__(self, level):
@@ -35,6 +38,9 @@ class Board:
             vertices_edges += "\n"
         print(vertices_edges)
     def __str__(self):
+        """
+        TODO: Add that players moles are shown
+        """
         board_as_string = ""
         for i, vertex in enumerate(self.vertices):
             if i in [5, 11, 18, 26, 35, 43, 50, 56]:
@@ -63,6 +69,29 @@ class Board:
                 board_as_string += "M  "
             else:
                 board_as_string += "X  "
+        board_as_string += "\n\n"
+        for i, vertex in enumerate(self.vertices):
+            if i in [5, 11, 18, 26, 35, 43, 50, 56]:
+                board_as_string += "\n"
+            if i == 0:
+                board_as_string += " " * 6
+            elif i == 5:
+                board_as_string += " " * 5
+            elif i == 11:
+                board_as_string += " " * 3
+            elif i == 18:
+                board_as_string += " " * 2
+            elif i == 35:
+                board_as_string += " " * 2
+            elif i == 43:
+                board_as_string += " " * 3
+            elif i == 50:
+                board_as_string += " " * 5
+            elif i == 56:
+                board_as_string += " " * 6
+            if i < 10:
+                board_as_string += " "
+            board_as_string += f"{vertex.id} "
         return board_as_string
 
 class Vertex:

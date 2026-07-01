@@ -21,6 +21,7 @@ def get_row_starts(row_lengths):
 
     return row_starts
 
+# Tried it on my own, failed a little, chattyboi fixed/reworked it
 def add_board_edges(board):
     row_lengths = [5, 6, 7, 8, 9, 8, 7, 6, 5]
     row_starts = get_row_starts(row_lengths)
