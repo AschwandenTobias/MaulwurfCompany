@@ -1,6 +1,7 @@
 # Direction 0 is above left
 import random
 
+# TODO: Refactor a bit such that the game takes human and computer players into account.
 DIRECTIONS = [0, 1, 2, 3, 4, 5]
 
 OPPOSITE = {0: 3,
@@ -25,6 +26,12 @@ class Game:
             self.number_of_moles = 7
         else:
             self.number_of_moles = 6
+    def deploy_moles(self):
+        """
+        TODO: Implement.
+        """
+        total_moles = self.players * self.number_of_moles
+        print(f"Total moles: {total_moles}")
     def get_new_hand(self):
         """
         Gives the current player a new set of cards
@@ -83,6 +90,8 @@ class Game:
         if move_from > 60 or move_to > 60:
             print(f"Move was too big")
             return False
+
+        print(f"Move was legal")
         return True
 
 class Board:
