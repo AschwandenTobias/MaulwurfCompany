@@ -1,4 +1,6 @@
 # Direction 0 is above left
+import random
+
 DIRECTIONS = [0, 1, 2, 3, 4, 5]
 
 OPPOSITE = {0: 3,
@@ -9,14 +11,61 @@ OPPOSITE = {0: 3,
             5: 2}
 
 class Game:
-    def __init__(self, board, number_of_players, players):
+    def __init__(self, board, number_of_players, player_names):
         self.board = board
         self.number_of_players = number_of_players
-        self.players = players
+        self.players = []
+        for i in range(len(player_names)):
+            self.players.append(Player(player_names[i], i))
         # This is the ID of the player whose turn it is.
         self.current_player = 0
+        if number_of_players == 2:
+            self.number_of_moles = 8
+        elif number_of_players == 3:
+            self.number_of_moles = 7
+        else:
+            self.number_of_moles = 6
+    def get_new_hand(self):
+        """
+        Gives the current player a new set of cards
+        """
+        self.players[self.current_player].cards = [1, 2, 2, 3, 3, 4]
+    def get_move_card(self):
+        """
+        Gets a random card from the current_player and deletes that card from his hand. Reshuffles also if hand is empty.
+        """
+        if not self.players[self.current_player].cards:
+            self.get_new_hand()
+        random_card = random.choice(self.players[self.current_player].cards)
+        #print(self.players[self.current_player].cards)
+        self.players[self.current_player].cards.remove(random_card)
+        #print(self.players[self.current_player].cards)
+        return random_card
+    
+    def undo_move(self, card):
+        self.players[self.current_player].cards.append(card)
+
     def input_move(self):
+        while True:
+            random_card = self.get_move_card()
+            #print(random_card)
+            move = input(f"\nYou drew a {random_card}. Enter the move you wanna play in the following format: ID_from ID_to:\n")
+            parsed_move = self.input_parser(move)
+            if not self.is_move_valid(parsed_move):
+                self.undo_move(random_card)
+                continue
+            else:
+                return parsed_move
+    def input_parser(self, move):
+        """
+        TODO: Implement: Parser a input move into internal move representation.
+        """
         pass
+    def is_move_valid(self, move):
+        """
+        TODO: Implement. Checks if a move is legal
+        """
+        return False
 
 class Board:
     def __init__(self, level):
@@ -107,3 +156,4 @@ class Player:
     def __init__(self, name, id):
         self.name = name
         self.id = id
+        self.cards = [1, 2, 2, 3, 3, 4]

@@ -6,9 +6,11 @@ def main():
     levels.add_vertices(board, 0)
     levels.add_board_edges(board)
     print(board)
-    players = [gl.Player("Tobi", 0), gl.Player("Anna", 1), gl.Player("Bettina", 2), gl.Player("Ireos", 3)]
-    game = gl.Game(board, 2, players)
+    player_names = ["Tobi", "Anna", "Bettina", "Ireos"]
+    game = gl.Game(board, 2, player_names)
     #board.print_vertices_edges()
+    while True:
+        game.input_move()
 
 if __name__=="__main__":
     main()
