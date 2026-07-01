@@ -1,4 +1,12 @@
-DIRECTIONS = [0, 1, 2, 3, 4, 5, 6]
+# Direction 0 is above left
+DIRECTIONS = [0, 1, 2, 3, 4, 5]
+
+OPPOSITE = {0: 3,
+            1: 4,
+            2: 5,
+            3: 0,
+            4: 1,
+            5: 2}
 
 class Game:
     def __init__(self, board, players):
@@ -14,11 +22,18 @@ class Board:
     def add_vertex(self, vertex_id, is_hole, is_double_move):
         vertex = Vertex(vertex_id, is_hole, is_double_move)
         self.vertices.append(vertex)
-    def add_edge(self, directions):
-        """
-        TODO: Implement. I guess directions is a list of possible directions
-        """
-        pass
+    def add_edge(self, vertex_id_from, vertex_id_to, direction):
+        opposite_direction = OPPOSITE[direction]
+        self.vertices[vertex_id_from].neighbors[direction] = vertex_id_to
+        self.vertices[vertex_id_to].neighbors[opposite_direction] = vertex_id_from
+    def print_vertices_edges(self):
+        vertices_edges = ""
+        for i, vertex in enumerate(self.vertices):
+            vertices_edges += f"{vertex.id}: {vertex.neighbors} "
+            #if i % 5 == 0:
+            #    vertices_edges += "\n"
+            vertices_edges += "\n"
+        print(vertices_edges)
     def __str__(self):
         board_as_string = ""
         for i, vertex in enumerate(self.vertices):
@@ -57,8 +72,9 @@ class Vertex:
         self.is_double_move = is_double_move
         # 0 means not occupied, else its players ID
         self.is_occupied = 0
-        # This stores the ID's of all neighboring vertices
-        self.neighbors = []
+        # This stores the ID's of all neighboring vertices and their direction
+        self.neighbors = {}
 class Player:
-    def __init__(self, name):
+    def __init__(self, name, id):
         self.name = name
+        self.id = id
