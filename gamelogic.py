@@ -19,40 +19,49 @@ class Game:
         for i in range(len(player_names)):
             self.players.append(Player(player_names[i], i))
         # This is the ID of the player whose turn it is.
-        self.current_player = 0
+        self.current_player = 1
         if number_of_players == 2:
-            self.number_of_moles = 8
+            self.number_of_moles = 10
         elif number_of_players == 3:
             self.number_of_moles = 7
         else:
             self.number_of_moles = 6
+
     def deploy_moles(self):
         """
-        TODO: Implement.
+        Method to deploy all moles on the field
         """
         total_moles = len(self.players) * self.number_of_moles
-        print(f"Total moles: {total_moles}")
+        #print(f"len(players): {len(self.players)}. Number of moles: {self.number_of_moles}")
+        #print(f"Total moles: {total_moles}")
         for i in range(total_moles):
-            move = input(f"Enter the vertice where you wanna play your mole in the following format: ID_vertice")
+            move = int(input(f"Its players: {self.current_player} turn. You can still place: {self.number_of_moles - (i // self.number_of_players)} moles. Enter the vertice where you wanna play your mole in the following format: ID_vertice: \n"))
             while not self.check_if_vertice_empty(move):
-                move = input(f"Mole cannot be placed there. Choose another ID to place your mole")
-
-    def place_mole(self, vertice_id):
+                move = int(input(f"Mole cannot be placed there. Choose another ID to place your mole: \n"))
+            self.place_mole(move, self.current_player)
+            self.current_player = (self.current_player % self.number_of_players) + 1
+            print(self.board)
+            
+    def place_mole(self, vertice_id, player_id):
         """
-        TODO: Actually places a mole on the correct spot.
+        Actually places a mole on the correct spot.
         """
-        pass
+        self.board.vertices[vertice_id].is_occupied = player_id
 
     def check_if_vertice_empty(self, move):
         """
-        TODO: Checks, if a vertice it empty and a mole can be placed there
+        Checks, if a vertice it empty and a mole can be placed there.
         """
-        pass
+        if self.board.vertices[move].is_occupied == 0 and self.board.vertices[move].is_hole == False:
+            return True
+        return False
+    
     def get_new_hand(self):
         """
         Gives the current player a new set of cards
         """
         self.players[self.current_player].cards = [1, 2, 2, 3, 3, 4]
+
     def get_move_card(self):
         """
         Gets a random card from the current_player and deletes that card from his hand. Reshuffles also if hand is empty.
@@ -66,19 +75,23 @@ class Game:
         return random_card
     
     def undo_move(self, card):
+        """
+        This just appends the card back to the players hand, doesn't really undo a move from a mole.
+        """
         self.players[self.current_player].cards.append(card)
 
     def input_move(self):
+        random_card = self.get_move_card()
         while True:
-            random_card = self.get_move_card()
             #print(random_card)
             move = input(f"\nYou drew a {random_card}. Enter the move you wanna play in the following format: ID_from ID_to:\n")
             parsed_move = self.input_parser(move)
             if not self.is_move_valid(parsed_move):
-                self.undo_move(random_card)
+                #self.undo_move(random_card)
                 continue
             else:
                 return parsed_move
+            
     def input_parser(self, move):
         """
         TODO: Implement: Parser a input move into internal move representation.
@@ -136,7 +149,7 @@ class Board:
         pass
     def __str__(self):
         """
-        TODO: Add that players moles are shown
+        Prints the board.
         """
         board_as_string = ""
         for i, vertex in enumerate(self.vertices):
@@ -159,7 +172,7 @@ class Board:
             elif i == 56:
                 board_as_string += " " * 6
             if vertex.is_occupied != 0:
-                board_as_string += vertex.is_occupied + "  "
+                board_as_string += str(vertex.is_occupied) + "  "
             elif vertex.is_hole:
                 board_as_string += "O  "
             elif vertex.is_double_move:
