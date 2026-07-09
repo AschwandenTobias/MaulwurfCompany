@@ -1,4 +1,4 @@
-# Direction 0 is above left
+# Direction 0 is above right
 import random
 
 # TODO: Refactor a bit such that the game takes human and computer players into account.
@@ -30,8 +30,24 @@ class Game:
         """
         TODO: Implement.
         """
-        total_moles = self.players * self.number_of_moles
+        total_moles = len(self.players) * self.number_of_moles
         print(f"Total moles: {total_moles}")
+        for i in range(total_moles):
+            move = input(f"Enter the vertice where you wanna play your mole in the following format: ID_vertice")
+            while not self.check_if_vertice_empty(move):
+                move = input(f"Mole cannot be placed there. Choose another ID to place your mole")
+
+    def place_mole(self, vertice_id):
+        """
+        TODO: Actually places a mole on the correct spot.
+        """
+        pass
+
+    def check_if_vertice_empty(self, move):
+        """
+        TODO: Checks, if a vertice it empty and a mole can be placed there
+        """
+        pass
     def get_new_hand(self):
         """
         Gives the current player a new set of cards
@@ -113,6 +129,11 @@ class Board:
             #    vertices_edges += "\n"
             vertices_edges += "\n"
         print(vertices_edges)
+    def transform_board(self):
+        """
+        TODO: Implement. This function should transform the board by some angle, since all boards can be placed in all 6 directions.
+        """
+        pass
     def __str__(self):
         """
         TODO: Add that players moles are shown

@@ -9,6 +9,7 @@ def main():
     player_names = ["Tobi", "Anna", "Bettina", "Ireos"]
     game = gl.Game(board, 2, player_names)
     #board.print_vertices_edges()
+    game.deploy_moles()
     while True:
         game.input_move()
 
